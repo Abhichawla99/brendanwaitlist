@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindful Music Mentor | Early Access Waitlist</title>
+    <style>
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 0;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 0, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 1;
+            animation: fade-in-up 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+            color: #1a1a1a;
+        }
+
+        .hero .subheadline {
+            font-size: clamp(1.125rem, 2vw, 1.5rem);
+            color: #4a4a4a;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .hero .identity {
+            font-size: 1rem;
+            color: #6a6a6a;
+            margin-bottom: 48px;
+            font-style: italic;
+        }
+
+        /* Waitlist Form */
+        .waitlist-form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.05) 0%, rgba(0, 255, 255, 0.05) 50%, rgba(147, 51, 234, 0.05) 100%);
+            border-radius: 20px;
+            border: 2px solid #333333;
+            background-clip: padding-box;
+            box-shadow: 0 8px 32px rgba(147, 51, 234, 0.1);
+            animation: fade-in-up 1.2s ease-out;
+            height: 600px;
+            overflow: hidden;
+        }
+
+        .waitlist-form iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 3px;
+        }
+
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff00ff 0%, #00ffff 50%, #9333ea 100%);
+            background-size: 200% 200%;
+            color: #ffffff;
+            padding: 18px 48px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 8px 24px rgba(147, 51, 234, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            animation: none;
+            transform: scale(1.1);
+            box-shadow: 0 12px 32px rgba(147, 51, 234, 0.6);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+            position: relative;
+            animation: fade-in-up 0.8s ease-out;
+        }
+
+        .section-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 32px;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ff00ff 0%, #00ffff 50%, #9333ea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradient-shift 5s ease infinite;
+        }
+
+        p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #3a3a3a;
+        }
+
+        .highlight {
+            font-weight: 600;
+            background: linear-gradient(135deg, #ff00ff 0%, #00ffff 50%, #9333ea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        ul {
+            list-style: none;
+            margin: 32px 0;
+        }
+
+        ul li {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            margin-bottom: 16px;
+            padding-left: 32px;
+            position: relative;
+            color: #3a3a3a;
+            animation: fade-in-up 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        ul li:nth-child(1) { animation-delay: 0.1s; }
+        ul li:nth-child(2) { animation-delay: 0.2s; }
+        ul li:nth-child(3) { animation-delay: 0.3s; }
+        ul li:nth-child(4) { animation-delay: 0.4s; }
+
+        ul li:before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background: linear-gradient(180deg, #ffffff 0%, #f0f0ff 100%);
+        }
+
+        /* Breakthrough Section */
+        .breakthrough-section {
+            background: linear-gradient(180deg, #fff0ff 0%, #f0ffff 100%);
+        }
+
+        .results {
+            background: linear-gradient(135deg, #ff00ff 0%, #00ffff 50%, #9333ea 100%);
+            background-size: 200% 200%;
+            animation: gradient-shift 5s ease infinite;
+            padding: 32px;
+            border-radius: 16px;
+            margin: 32px 0;
+            box-shadow: 0 8px 24px rgba(147, 51, 234, 0.3);
+            transform: perspective(1000px) rotateX(2deg);
+            transition: transform 0.3s ease;
+        }
+
+        .results:hover {
+            transform: perspective(1000px) rotateX(0deg) scale(1.02);
+        }
+
+        .results p {
+            margin-bottom: 0;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* What's Coming Section */
+        .coming-section {
+            background: linear-gradient(180deg, #ffffff 0%, #fff0ff 100%);
+        }
+
+        .components {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin: 48px 0;
+        }
+
+        .component-item {
+            padding: 32px;
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.1) 0%, rgba(0, 255, 255, 0.1) 50%, rgba(147, 51, 234, 0.1) 100%);
+            border-radius: 16px;
+            border: 2px solid #333333;
+            background-clip: padding-box;
+            transition: all 0.3s ease;
+            animation: fade-in-up 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .component-item:nth-child(1) { animation-delay: 0.1s; }
+        .component-item:nth-child(2) { animation-delay: 0.2s; }
+        .component-item:nth-child(3) { animation-delay: 0.3s; }
+        .component-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .component-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(147, 51, 234, 0.2);
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.2) 0%, rgba(0, 255, 255, 0.2) 50%, rgba(147, 51, 234, 0.2) 100%);
+            border-color: #1a1a1a;
+        }
+
+        .component-item h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ff00ff 0%, #00ffff 50%, #9333ea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .component-item p {
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* Why Join Section */
+        .why-join-section {
+            background: linear-gradient(180deg, #f0ffff 0%, #fff0ff 100%);
+        }
+
+        .benefits {
+            margin: 48px 0;
+        }
+
+        /* Final CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, #ff00ff 0%, #00ffff 50%, #9333ea 100%);
+            background-size: 200% 200%;
+            animation: gradient-shift 8s ease infinite;
+            color: #ffffff;
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .final-cta h2 {
+            color: #ffffff;
+            margin-bottom: 24px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.25rem;
+            margin-bottom: 48px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta .cta-button {
+            background: #ffffff;
+            color: #000000;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta .cta-button:hover {
+            background: #f0f0f0;
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            color: #ffffff;
+            padding: 48px 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: #999999;
+            font-size: 0.875rem;
+            margin-bottom: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                min-height: 80vh;
+                padding: 60px 0;
+            }
+
+            .waitlist-form {
+                padding: 16px;
+                margin: 0 16px;
+                height: 550px;
+            }
+
+            .components {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>I Spent 15 Years Fighting Social Media.<br>Then I Cracked It.</h1>
+                <p class="subheadline">I'm opening early access to the system that shows artists how to go viral, pop their Spotify, and finally see real progress.</p>
+                <p class="identity">If you're serious about growing as an artist, you belong here.</p>
+                
+                <div class="waitlist-form">
+                    <iframe
+                        src="https://link.manuv.co/widget/form/yLQee9NeCJqweWLPeQ7h"
+                        style="width:100%;height:100%;border:none;border-radius:3px"
+                        id="inline-yLQee9NeCJqweWLPeQ7h" 
+                        data-layout="{'id':'INLINE'}"
+                        data-trigger-type="alwaysShow"
+                        data-trigger-value=""
+                        data-activation-type="alwaysActivated"
+                        data-activation-value=""
+                        data-deactivation-type="neverDeactivate"
+                        data-deactivation-value=""
+                        data-form-name="Waitlist form"
+                        data-height="536"
+                        data-layout-iframe-id="inline-yLQee9NeCJqweWLPeQ7h"
+                        data-form-id="yLQee9NeCJqweWLPeQ7h"
+                        title="Waitlist form">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Artist Problem -->
+    <section class="problem-section" id="problem">
+        <div class="container">
+            <div class="section-content">
+                <h2>Why You're Stuck</h2>
+                <p>You're posting. Your numbers aren't moving. Here's why:</p>
+                <ul>
+                    <li>No system. Every post is a guess.</li>
+                    <li>Spotify and social media feel disconnected.</li>
+                    <li>Same songwriting mistakes, over and over.</li>
+                    <li>No structure. Just trial and error.</li>
+                </ul>
+                <p>You're working hard, not smart. Sound familiar?</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brendan's Breakthrough -->
+    <section class="breakthrough-section" id="breakthrough">
+        <div class="container">
+            <div class="section-content">
+                <h2>My Breakthrough</h2>
+                <p>15 years of posting, hoping, getting frustrated. Then I cracked a repeatable system for going viral.</p>
+                <p>Not luck. Not timing. A structured process that works.</p>
+                <div class="results">
+                    <p>My artists are doing millions of organic views monthly across TikTok, Reels, and Shorts.</p>
+                </div>
+                <p>I've been where you are. I built something that changes the game.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What's Coming -->
+    <section class="coming-section" id="coming">
+        <div class="container">
+            <div class="section-content">
+                <h2>What I've Been Building</h2>
+                <p>For months, I've been building a system that gives you structure, feedback, and a clear path to growth.</p>
+                <div class="components">
+                    <div class="component-item">
+                        <h4>Predictable Virality</h4>
+                        <p>Content that performs by design, not chance.</p>
+                    </div>
+                    <div class="component-item">
+                        <h4>Spotify Growth</h4>
+                        <p>Connect social success to streaming growth.</p>
+                    </div>
+                    <div class="component-item">
+                        <h4>Songwriting</h4>
+                        <p>Structure that makes your music connect.</p>
+                    </div>
+                    <div class="component-item">
+                        <h4>Content System</h4>
+                        <p>A process that builds your audience.</p>
+                    </div>
+                </div>
+                <p>Full details are under wraps. But if you want real traction, this is for you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Join the Waitlist -->
+    <section class="why-join-section" id="why-join">
+        <div class="container">
+            <div class="section-content">
+                <h2>Why Join the Waitlist</h2>
+                <p>I teased this on Instagram. Now I'm opening a private early-access waitlist.</p>
+                <div class="benefits">
+                    <ul>
+                        <li><span class="highlight">Early Access:</span> Get in before it goes public.</li>
+                        <li><span class="highlight">Limited Spots:</span> Only for artists serious about growth.</li>
+                        <li><span class="highlight">Priority Pricing:</span> Better pricing for early access.</li>
+                        <li><span class="highlight">Serious Artists Only:</span> If you're done with guessing, this is your place.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta" id="waitlist">
+        <div class="container">
+            <div class="section-content">
+                <h2>If You're an Artist Who Wants to Grow, Join Now.</h2>
+                <p>Stop posting into the void. Start following a system that works.</p>
+                <a href="#waitlist-form" class="cta-button">Join the Artist Waitlist</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Mindful Music Mentor. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(section);
+        });
+    </script>
+    <script src="https://link.manuv.co/js/form_embed.js"></script>
+</body>
+</html>
